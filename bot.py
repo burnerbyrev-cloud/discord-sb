@@ -37,20 +37,16 @@ def find_join_button(message: discord.Message) -> discord.Button | None:
 
 def compute_safe_delay(ends_at: float | None) -> float | None:
     if ends_at is None:
-        return random.uniform(1.5, 3.0)
+        return random.uniform(1.0, 1.5)
 
     remaining = ends_at - time.time()
     if remaining <= 0.2:
         return None
 
-    safe_max = max(0.2, remaining - 1.5)
-    if remaining <= 8.0:
-        low = min(safe_max, max(0.6, remaining * 0.22))
-        high = min(safe_max, remaining * 0.55)
-    else:
-        low = min(safe_max, 2.0)
-        high = min(safe_max, min(6.0, remaining * 0.4))
-    return random.uniform(min(low, high), max(low, high))
+    max_allowed = max(0.15, remaining - 0.5)
+    low = min(1.0, max_allowed)
+    high = min(1.5, max_allowed)
+    return random.uniform(low, high)
 
 
 class ReactionMirrorClient(discord.Client):
